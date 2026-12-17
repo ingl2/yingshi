@@ -1,32 +1,50 @@
 # yingshi · LibreTV 合并订阅
 
-每日自动合并上游源清单的 LibreTV 数据源订阅。
+每日自动合并多路上游源清单的 LibreTV 数据源订阅。
 
-## 订阅地址
+## 订阅地址（全部订阅即可拿到完整清单）
+
+LibreTV 单个订阅文件最多 100 个点播源，因此按需拆分为多个文件：
 
 ```
+# 第 1 部分：点播 100 个 + 直播 38 条
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources.json
+
+# 第 2 部分：点播 33 个
+https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part2.json
 ```
 
-在 LibreTV 中进入 **设置 → 源管理 → 数据源订阅**，粘贴上述地址点「订阅」，并把订阅条目的刷新周期设为 **1 天** 即可全自动使用，无需重复导入。
+在 LibreTV 中进入 **设置 → 源管理 → 数据源订阅**，逐个粘贴地址点「订阅」，并把每条订阅的刷新周期设为 **1 天** 即可全自动使用，无需重复导入。源总量超过 100 时脚本会自动输出更多分片（part3、part4…，最多 9 个文件 = 900 源）。
 
 ## 当前内容
 
-- 点播源：81 个（Apple CMS 采集接口，上限 100）
-- 直播源：31 条 M3U 播放列表（上限 50）
-- 格式：LibreTV-SourceList `version: 2`
+- 点播源：133 个（两文件合计，按规范化 URL 去重无交叉）
+- 直播源：38 条 M3U 播放列表（仅在主文件）
+- 格式：LibreTV-SourceList `version: 2`；成人源自动标 `isAdult`（受「成人内容过滤」开关控制）
+
+## 上游（8 路，每天随工作流刷新）
+
+按合并顺序（实测/自动更新的靠前占位）：
+
+1. [rss1126/libretv-sources](https://github.com/rss1126/libretv-sources) — 月度逐条实测清单（jsDelivr 固定 sha 地址）
+2. [erxuw196/libretv-sources](https://github.com/erxuw196/libretv-sources) — 每日 GitHub Actions 实测淘汰坏源
+3. [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) — 69 源，带自动同步（`api_site` 格式自动转换）
+4. [smallmain/moontv-aggr-config](https://github.com/smallmain/moontv-aggr-config) — 聚合配置 + 每日健康报告（`api_site` 格式）
+5. [ljfbin2/tv-sources](https://github.com/ljfbin2/tv-sources) — 标准格式 28 源 + 2 直播
+6. [haojun19980728-prog/libretv-source-list](https://github.com/haojun19980728-prog/libretv-source-list) — 人工合并快照
+7. erxuw196 历史快照（提交 `56a7173`）— 保留增量
+8. [ximishan/LibreTV-api-source](https://github.com/ximishan/LibreTV-api-source) — README 表格自动解析
+
+外加本地 17 源种子（ximishan 合集）优先保留，任何情况下不丢。
 
 ## 自动更新机制
 
 每天 UTC 20:30（北京时间 04:30）由 GitHub Actions 自动执行（`.github/workflows/update.yml` → `scripts/merge.mjs`）：
 
-1. 抓取三份上游订阅，按规范化 URL 去重合并：
-   - [ljfbin2/tv-sources](https://github.com/ljfbin2/tv-sources)（标准格式，28 源 + 2 直播）
-   - [haojun19980728-prog/libretv-source-list](https://github.com/haojun19980728-prog/libretv-source-list)（人工合并快照，41 源 + 2 直播）
-   - [erxuw196/libretv-sources](https://github.com/erxuw196/libretv-sources)（每日实测自动更新，66 源 + 30 直播）
-2. 本地 17 源种子（ximishan 接口合集）优先保留，任何情况下不丢
-3. 任一上游抓取失败时沿用上次结果，不会清空订阅
-4. 有变化才提交（`github-actions[bot]`），订阅地址始终不变
+- 每个上游带 jsDelivr 备选镜像，主地址失败自动切换；全部失败时沿用上次结果，不会清空订阅
+- 按规范化 URL 去重（去尾斜杠、统一 https、去参数），先到先得
+- 动态分片输出（每文件 100 源，最多 9 个），分片减少时自动清理多余文件
+- 有变化才提交（`github-actions[bot]`），订阅地址始终不变
 
 更新排在 erxuw196（UTC 19:00）之后，第一时间吸收其每天实测淘汰后的新清单。
 

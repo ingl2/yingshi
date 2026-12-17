@@ -1,9 +1,9 @@
-// 每日自动合并上游 LibreTV 订阅到本仓库 libretv-sources.json
-// 顺序：本地种子（17 源）优先 -> ljfbin2 -> rss1126（实测清单）-> haojun -> erxuw196，按规范化 URL 去重
+// 每日自动合并上游 LibreTV 订阅，按每文件 100 源动态分片输出（LibreTV 单订阅上限 100）
+// 顺序：种子 -> 实测/自动更新源靠前 -> 手动快照靠后，按规范化 URL 去重
 import { writeFile, unlink } from "node:fs/promises";
 
-// 顺序按质量排：实测/自动同步的靠前占满 100 上限，手动快照(死源多)靠后
-// 每个上游可带 alt 备选镜像（jsDelivr），主地址失败时自动切换
+// kind: "json"（默认，LibreTV-SourceList / api_site 格式）| "readme-table"（Markdown 两列表格）
+// 每个上游可带 alt 备选镜像，主地址失败时自动切换
 const UPSTREAMS = [
   { name: "rss1126", url: "https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@fa4eb6c/libretv-sources.json",
     alt: "https://raw.githubusercontent.com/rss1126/libretv-sources/main/libretv-sources.json" },
@@ -17,6 +17,10 @@ const UPSTREAMS = [
     alt: "https://cdn.jsdelivr.net/gh/ljfbin2/tv-sources@main/sources.json" },
   { name: "haojun19980728-prog", url: "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json",
     alt: "https://cdn.jsdelivr.net/gh/haojun19980728-prog/libretv-source-list@main/libretv-sources.json" },
+  { name: "erxuw196@56a7173(历史快照)", url: "https://raw.githubusercontent.com/erxuw196/libretv-sources/56a71739c1d844f17c3987fa75b8d8cce7817ee9/libretv-sources.json" },
+  { name: "ximishan(README表格)", kind: "readme-table",
+    url: "https://raw.githubusercontent.com/ximishan/LibreTV-api-source/main/README.md",
+    alt: "https://cdn.jsdelivr.net/gh/ximishan/LibreTV-api-source@main/README.md" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
@@ -40,19 +44,22 @@ const SEED_SOURCES = [
   { name: "新浪", url: "https://api.xinlangapi.com/xinlangapi.php/provide/vod" },
 ];
 
-const LIMIT_VOD = 200;   // 收集上限（LibreTV 单订阅文件上限 100，超出部分写入 part2 订阅）
-const LIMIT_VOD_FILE1 = 100; // LibreTV 单个订阅文件的点播上限
-const LIMIT_LIVE = 50;   // LibreTV 单订阅直播上限
+const MAX_FILES = 9;      // 最多输出 9 个订阅文件（用户允许 1~9）
+const PER_FILE = 100;     // LibreTV 单个订阅文件的点播上限
+const LIMIT_VOD = MAX_FILES * PER_FILE; // 收集上限 900
+const LIMIT_LIVE = 50;    // LibreTV 单订阅直播上限（直播只放进主文件）
 
 const norm = (u) => String(u).trim().replace(/\/+$/, "").replace(/[?#].*$/, "").replace(/^http:/i, "https:").toLowerCase();
 
-async function fetchJson(url) {
+async function fetchText(url) {
   const res = await fetch(url, {
     headers: { "user-agent": "libretv-source-merge" },
     signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const text = await res.text();
+  if (/^\s*</.test(text)) throw new Error("返回 HTML 而非内容");
+  return text;
 }
 
 const sources = [];
@@ -83,61 +90,88 @@ const addLive = (list) => {
   }
 };
 
-// 兼容 moontv/LunaTV 的 api_site 格式：{ cache_time, api_site: { key: { name, api, detail } } }
 const ADULT_RE = /🔞|成人|福利|里番|无码|情色|伦理|黄片|色情/i;
+
+// 兼容 moontv/LunaTV 的 api_site 格式：{ cache_time, api_site: { key: { name, api, detail } } }
 const normalizeData = (data) => {
   if (data && typeof data === "object" && !Array.isArray(data) && data.api_site && typeof data.api_site === "object") {
-    const sources = Object.values(data.api_site)
+    const list = Object.values(data.api_site)
       .filter((v) => v && typeof v.api === "string" && /^https?:\/\//i.test(v.api))
       .map((v) => ({ name: v.name || new URL(v.api).hostname, url: v.api, ...(v.detail ? { detail: v.detail } : {}) }));
-    return { sources };
+    return { sources: list };
   }
   return data;
+};
+
+// 解析 Markdown 两列表格：| 名称 | https://... |
+const parseReadmeTable = (text) => {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*\|\s*([^|\n]+?)\s*\|\s*(https?:\/\/[^|\s]+?)\s*\|\s*$/);
+    if (!m) continue;
+    const name = m[1].trim();
+    if (/^[-:\s]+$/.test(name) || /^(接口名称|名称|源名)$/.test(name)) continue;
+    out.push({ name, url: m[2].trim() });
+  }
+  return out;
 };
 
 addVod(SEED_SOURCES);
 
 for (const up of UPSTREAMS) {
   const candidates = [up.url, ...(up.alt ? [up.alt] : [])];
-  let data = null;
+  let text = null;
   let lastErr = null;
   for (const url of candidates) {
     try {
-      data = await fetchJson(url);
+      text = await fetchText(url);
       if (url !== up.url) console.log(`[${up.name}] 主地址失败，已切换备选镜像`);
       break;
     } catch (err) {
       lastErr = err;
     }
   }
-  if (data) {
-    const nd = normalizeData(data);
-    addVod(nd.sources);
-    addLive(nd.liveSources);
-    console.log(`[${up.name}] 点播累计 ${sources.length}，直播累计 ${liveSources.length}`);
-  } else {
+  if (text === null) {
     console.warn(`[${up.name}] 主/备地址均失败，沿用已有结果: ${lastErr.message}`);
+    continue;
+  }
+  try {
+    let data;
+    if (up.kind === "readme-table") {
+      data = { sources: parseReadmeTable(text) };
+    } else {
+      data = normalizeData(JSON.parse(text));
+    }
+    const before = sources.length;
+    addVod(data.sources);
+    addLive(data.liveSources);
+    console.log(`[${up.name}] +${sources.length - before}，点播累计 ${sources.length}，直播累计 ${liveSources.length}`);
+  } catch (err) {
+    console.warn(`[${up.name}] 解析失败，沿用已有结果: ${err.message}`);
   }
 }
 
-// 分两个订阅文件输出：LibreTV 单文件点播上限 100，第 101 条起写入 part2（订阅两次即可全量导入）
-const part1 = sources.slice(0, LIMIT_VOD_FILE1);
-const part2 = sources.slice(LIMIT_VOD_FILE1);
-const out1 = {
-  name: "yingshi 合并订阅（每日自动更新）",
-  version: 2,
-  sources: part1,
-  ...(liveSources.length ? { liveSources } : {}),
-};
-await writeFile("libretv-sources.json", JSON.stringify(out1, null, 2) + "\n", "utf8");
-if (part2.length > 0) {
-  const out2 = {
-    name: "yingshi 合并订阅 · 补充（每日自动更新）",
-    version: 2,
-    sources: part2,
-  };
-  await writeFile("libretv-sources-part2.json", JSON.stringify(out2, null, 2) + "\n", "utf8");
-} else {
-  await unlink("libretv-sources-part2.json").catch(() => {});
+// 动态分片输出：每文件最多 PER_FILE 个点播源，第 1 个文件带直播，最多 MAX_FILES 个文件
+const chunks = [];
+for (let i = 0; i < sources.length && chunks.length < MAX_FILES; i += PER_FILE) {
+  chunks.push(sources.slice(i, i + PER_FILE));
 }
-console.log(`完成：点播共 ${sources.length}（主文件 ${part1.length} + 补充 ${part2.length}），直播 ${liveSources.length}`);
+if (chunks.length === 0) chunks.push([]);
+
+for (let i = 0; i < chunks.length; i++) {
+  const file = i === 0 ? "libretv-sources.json" : `libretv-sources-part${i + 1}.json`;
+  const out = {
+    name: i === 0 ? "yingshi 合并订阅（每日自动更新）" : `yingshi 合并订阅 · 第${i + 1}部分（每日自动更新）`,
+    version: 2,
+    sources: chunks[i],
+    ...(i === 0 && liveSources.length ? { liveSources } : {}),
+  };
+  await writeFile(file, JSON.stringify(out, null, 2) + "\n", "utf8");
+}
+// 清理分片数减少后多余的旧文件（part2..part9）
+for (let n = 2; n <= MAX_FILES; n++) {
+  if (n > chunks.length) await unlink(`libretv-sources-part${n}.json`).catch(() => {});
+}
+
+const fileNames = chunks.map((_, i) => (i === 0 ? "libretv-sources.json" : `libretv-sources-part${i + 1}.json`));
+console.log(`完成：点播共 ${sources.length}，直播 ${liveSources.length}，输出 ${chunks.length} 个文件: ${fileNames.join(", ")}`);
