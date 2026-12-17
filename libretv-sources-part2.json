@@ -3,16 +3,6 @@
   "version": 2,
   "sources": [
     {
-      "name": "奥斯卡资源站",
-      "url": "https://aosikazy.com/api.php/provide/vod",
-      "detail": "https://aosikazy.com"
-    },
-    {
-      "name": "麻豆资源站",
-      "url": "https://91md.me/api.php/provide/vod",
-      "detail": "https://91md.me"
-    },
-    {
       "name": "桃花资源站",
       "url": "https://thzy1.me/api.php/provide/vod",
       "detail": "https://thzy1.me"
@@ -240,6 +230,10 @@
       "detail": "https://yhzy.cc"
     },
     {
+      "name": "麒麟资源",
+      "url": "https://www.qlys.cc/api.php/provide/vod"
+    },
+    {
       "name": "色猫资源站",
       "url": "https://caiji.semaozy.net/inc/api.php",
       "isAdult": true
@@ -255,6 +249,10 @@
     {
       "name": "魔爪资源",
       "url": "https://mozhuazy.com/api.php/provide/vod"
+    },
+    {
+      "name": "巨量",
+      "url": "https://api.juliang.live/api/provide/vod"
     },
     {
       "name": "海外看資源",

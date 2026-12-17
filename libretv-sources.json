@@ -287,10 +287,6 @@
       "url": "https://dd.jzcbed.xyz/api.php/provide/vod"
     },
     {
-      "name": "巨量",
-      "url": "https://api.juliang.live/api/provide/vod"
-    },
-    {
       "name": "itv_07",
       "url": "https://api.changzhang.tv/api.php/provide/vod"
     },
@@ -307,10 +303,6 @@
       "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
     },
     {
-      "name": "cms_subo",
-      "url": "https://subocj.com/api.php/provide/vod"
-    },
-    {
       "name": "itv_02",
       "url": "https://huyazy.net/api.php/provide/vod"
     },
@@ -321,6 +313,10 @@
     {
       "name": "csp_xml_新浪",
       "url": "https://api.xinlangapi.com/xinlangapi.php/provide//vod"
+    },
+    {
+      "name": "cms_subo",
+      "url": "https://subocj.com/api.php/provide/vod"
     },
     {
       "name": "电影天堂",
@@ -337,10 +333,6 @@
     {
       "name": "itv_08",
       "url": "http://dyttzy5.tv/api.php/provide/vod"
-    },
-    {
-      "name": "cms_qlys",
-      "url": "https://www.qlys.cc/api.php/provide/vod"
     },
     {
       "name": "360资源",
@@ -413,6 +405,16 @@
       "name": "黄色仓库资源",
       "url": "https://hsckzy888.com/api.php/provide/vod",
       "detail": "https://hsckzy888.com"
+    },
+    {
+      "name": "奥斯卡资源站",
+      "url": "https://aosikazy.com/api.php/provide/vod",
+      "detail": "https://aosikazy.com"
+    },
+    {
+      "name": "麻豆资源站",
+      "url": "https://91md.me/api.php/provide/vod",
+      "detail": "https://91md.me"
     }
   ],
   "liveSources": [
