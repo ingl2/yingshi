@@ -176,12 +176,84 @@
       "detail": "https://bdzy1.com"
     },
     {
-      "name": "🎬暴风资源",
-      "url": "https://bfzy2.tv/api.php/provide/vod"
+      "name": "红牛资源(hls)",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8"
     },
     {
-      "name": "非凡资源（备用）",
+      "name": "无尽资源",
+      "url": "https://api.wujinapi.com/api.php/provide/vod"
+    },
+    {
+      "name": "魔都资源(b)",
+      "url": "https://mdzyapi.com/api.php/provide/vod"
+    },
+    {
+      "name": "魔都动漫",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod/from/mdm3u8"
+    },
+    {
+      "name": "百度云资源",
+      "url": "https://api.apibdzy.com/api.php/provide/vod"
+    },
+    {
+      "name": "母鸡资源",
+      "url": "https://mujiziyuan00.com/api.php/provide/vod"
+    },
+    {
+      "name": "母鸡资源(镜像)",
+      "url": "https://mujiziyuan01.com/api.php/provide/vod"
+    },
+    {
+      "name": "母鸡资源(主站)",
+      "url": "https://mujiziyuan.com/api.php/provide/vod"
+    },
+    {
+      "name": "牛牛资源",
+      "url": "https://api.niuniuzy.me/api.php/provide/vod"
+    },
+    {
+      "name": "鸭鸭资源",
+      "url": "https://cj.yayazy.net/api.php/provide/vod"
+    },
+    {
+      "name": "闪电资源",
+      "url": "https://sdzyapi.com/api.php/provide/vod"
+    },
+    {
+      "name": "天涯资源",
+      "url": "https://tyyszy.com/api.php/provide/vod"
+    },
+    {
+      "name": "天涯资源②",
+      "url": "https://tyyszyapi.com/api.php/provide/vod"
+    },
+    {
+      "name": "非凡资源②",
       "url": "https://ffzy5.tv/api.php/provide/vod"
+    },
+    {
+      "name": "红牛资源③",
+      "url": "https://www.hongniuzy3.com/api.php/provide/vod"
+    },
+    {
+      "name": "金鹰点播②",
+      "url": "https://jinyingzy.com/api.php/provide/vod"
+    },
+    {
+      "name": "金鹰点播③",
+      "url": "https://jyzyapi.com/provide/vod"
+    },
+    {
+      "name": "无尽资源②",
+      "url": "https://api.wujinapi.cc/api.php/provide/vod"
+    },
+    {
+      "name": "无尽资源③",
+      "url": "https://api.wujinapi.net/api.php/provide/vod"
+    },
+    {
+      "name": "🎬暴风资源",
+      "url": "https://bfzy2.tv/api.php/provide/vod"
     },
     {
       "name": "优质资源",
@@ -190,10 +262,6 @@
     {
       "name": "麒麟资源",
       "url": "https://www.qlys.cc/api.php/provide/vod"
-    },
-    {
-      "name": "无尽资源",
-      "url": "https://api.wujinapi.net/api.php/provide/vod"
     },
     {
       "name": "辣椒资源",
@@ -256,16 +324,8 @@
       "url": "https://api.1080zyku.com/inc/api_mac10.php?ac=list"
     },
     {
-      "name": "cms_wujin",
-      "url": "https://api.wujinapi.com/api.php/provide/vod"
-    },
-    {
       "name": "baofeng2",
       "url": "https://app.bfzyapi.com/api.php/provide/vod"
-    },
-    {
-      "name": "wujincc",
-      "url": "https://api.wujinapi.cc/api.php/provide/vod"
     },
     {
       "name": "itv_09",
@@ -292,10 +352,6 @@
       "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
     },
     {
-      "name": "cms_jinying",
-      "url": "https://jyzyapi.com/provide/vod"
-    },
-    {
       "name": "cms_subo",
       "url": "https://subocj.com/api.php/provide/vod"
     },
@@ -310,14 +366,6 @@
     {
       "name": "csp_xml_新浪",
       "url": "https://api.xinlangapi.com/xinlangapi.php/provide//vod"
-    },
-    {
-      "name": "jinying",
-      "url": "https://jinyingzy.com/api.php/provide/vod"
-    },
-    {
-      "name": "hongniu3",
-      "url": "https://www.hongniuzy3.com/api.php/provide/vod"
     },
     {
       "name": "电影天堂",
@@ -356,6 +404,34 @@
     {
       "name": "港澳台及海外 · YueChan",
       "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u"
+    },
+    {
+      "name": "Guovin · 国内IPv4",
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u"
+    },
+    {
+      "name": "Guovin · 全量(含IPv6)",
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
+    },
+    {
+      "name": "suxuang · 国内IPv4",
+      "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u"
+    },
+    {
+      "name": "YueChan · 港澳台海外",
+      "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u"
+    },
+    {
+      "name": "aptv · 综合直播",
+      "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u"
+    },
+    {
+      "name": "fanmingming · IPv6专用",
+      "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u"
+    },
+    {
+      "name": "zbds · IPv4备用(txt)",
+      "url": "https://live.zbds.top/tv/iptv4.txt"
     },
     {
       "name": "聚合直播（每日自动更新）",

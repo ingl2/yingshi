@@ -1,11 +1,17 @@
 // 每日自动合并上游 LibreTV 订阅到本仓库 libretv-sources.json
-// 顺序：本地种子（17 源）优先 -> ljfbin2 -> haojun -> erxuw196，按规范化 URL 去重
+// 顺序：本地种子（17 源）优先 -> ljfbin2 -> rss1126（实测清单）-> haojun -> erxuw196，按规范化 URL 去重
 import { writeFile } from "node:fs/promises";
 
+// 每个上游可带 alt 备选镜像（jsDelivr），主地址失败时自动切换
 const UPSTREAMS = [
-  { name: "ljfbin2", url: "https://raw.githubusercontent.com/ljfbin2/tv-sources/main/sources.json" },
-  { name: "haojun19980728-prog", url: "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json" },
-  { name: "erxuw196", url: "https://raw.githubusercontent.com/erxuw196/libretv-sources/main/libretv-sources.json" },
+  { name: "ljfbin2", url: "https://raw.githubusercontent.com/ljfbin2/tv-sources/main/sources.json",
+    alt: "https://cdn.jsdelivr.net/gh/ljfbin2/tv-sources@main/sources.json" },
+  { name: "rss1126", url: "https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@fa4eb6c/libretv-sources.json",
+    alt: "https://raw.githubusercontent.com/rss1126/libretv-sources/main/libretv-sources.json" },
+  { name: "haojun19980728-prog", url: "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json",
+    alt: "https://cdn.jsdelivr.net/gh/haojun19980728-prog/libretv-source-list@main/libretv-sources.json" },
+  { name: "erxuw196", url: "https://raw.githubusercontent.com/erxuw196/libretv-sources/main/libretv-sources.json",
+    alt: "https://cdn.jsdelivr.net/gh/erxuw196/libretv-sources@main/libretv-sources.json" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
@@ -72,13 +78,24 @@ const addLive = (list) => {
 addVod(SEED_SOURCES);
 
 for (const up of UPSTREAMS) {
-  try {
-    const data = await fetchJson(up.url);
+  const candidates = [up.url, ...(up.alt ? [up.alt] : [])];
+  let data = null;
+  let lastErr = null;
+  for (const url of candidates) {
+    try {
+      data = await fetchJson(url);
+      if (url !== up.url) console.log(`[${up.name}] 主地址失败，已切换备选镜像`);
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (data) {
     addVod(data.sources);
     addLive(data.liveSources);
     console.log(`[${up.name}] 点播累计 ${sources.length}，直播累计 ${liveSources.length}`);
-  } catch (err) {
-    console.warn(`[${up.name}] 抓取失败，沿用已有结果: ${err.message}`);
+  } else {
+    console.warn(`[${up.name}] 主/备地址均失败，沿用已有结果: ${lastErr.message}`);
   }
 }
 
