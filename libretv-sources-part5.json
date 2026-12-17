@@ -338,6 +338,86 @@
     {
       "name": "快云|点播",
       "url": "https://www.kuaiyunzy.com/api.php/provide/vod/"
+    },
+    {
+      "name": "快帆",
+      "url": "https://api.kuaifan.tv/api.php/provide/vod"
+    },
+    {
+      "name": "乐乐",
+      "url": "https://leshizyapi.com/api.php/provide/vod/at/json"
+    },
+    {
+      "name": "wsycj",
+      "url": "https://api.wsyzy.net/api.php/provide/vod"
+    },
+    {
+      "name": "pt",
+      "url": "https://xy.183933.xyz/php/pt.php/provide/vod"
+    },
+    {
+      "name": "kuwo",
+      "url": "https://xy.183933.xyz/php/kuwo.php/provide/vod"
+    },
+    {
+      "name": "mgyy",
+      "url": "https://xy.183933.xyz/php/miguyy.php/provide/vod"
+    },
+    {
+      "name": "acfun",
+      "url": "https://xy.183933.xyz/php/acfun.php/provide/vod"
+    },
+    {
+      "name": "咪咕",
+      "url": "https://xy.183933.xyz/php/咪咕.php"
+    },
+    {
+      "name": "小乐",
+      "url": "https://xy.183933.xyz/php/ls.php/vod"
+    },
+    {
+      "name": "taiee96",
+      "url": "https://ww96.taiee.xyz/api.php/provide/vod"
+    },
+    {
+      "name": "cms_diyi",
+      "url": "https://caiji.diyizy.net/api.php/provide/vod"
+    },
+    {
+      "name": "itv_10",
+      "url": "https://hong.hgyx.vip/api.php/provide/vod"
+    },
+    {
+      "name": "itv_11",
+      "url": "http://www.zitv.cc/api.php/provide/vod"
+    },
+    {
+      "name": "itv_13",
+      "url": "https://shandianzy.com/api.php/provide/vod"
+    },
+    {
+      "name": "csp_xml_天空",
+      "url": "https://m3u8.tiankongapi.com/api.php/provide/vod/from/tkm3u8/?ac=list"
+    },
+    {
+      "name": "csp_xml_飞速",
+      "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "淘片资源",
+      "url": "https://taopianapi.com/cjapi/mc/vod/json.html"
+    },
+    {
+      "name": "csp_xml_闪电资源",
+      "url": "https://sdzyapi.com/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "csp_xml_鱼乐资源",
+      "url": "https://api.yulecj.com/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "csp_xml_ckzy",
+      "url": "https://ckzy.me/api.php/provide/vod/?ac=list"
     }
   ]
 }

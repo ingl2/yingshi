@@ -1,0 +1,46 @@
+{
+  "name": "yingshi 合并订阅 · 第6部分（每日自动更新）",
+  "version": 2,
+  "sources": [
+    {
+      "name": "csp_xml_fox",
+      "url": "https://api.foxzyapi.com/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "蓝光官采",
+      "url": "http://zy.xiaomaomi.vip/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "快看资源",
+      "url": "https://kuaikan-api.com/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "旺旺短剧",
+      "url": "https://zhangqun1818.serv00.net/ww.php"
+    },
+    {
+      "name": "CNTV低分辨",
+      "url": "https://zhangqun1818.serv00.net/cctv.php"
+    },
+    {
+      "name": "3",
+      "url": "https://jsnzkpg.de5.net/t4.json"
+    },
+    {
+      "name": "cms_okzyw",
+      "url": "https://okzyw.cc/api.php/provide/vod"
+    },
+    {
+      "name": "cms_gqc4",
+      "url": "https://gqc4.top/api.php/provide/vod"
+    },
+    {
+      "name": "官采",
+      "url": "https://cj.jusj.top/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "说明",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/lib/使用说明.json"
+    }
+  ]
+}

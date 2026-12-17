@@ -43,6 +43,8 @@ const UPSTREAMS = [
     alt: "https://cdn.jsdelivr.net/gh/Biita/LibreTV_SourceList@main/libretv_sources.json" },
   { name: "Biita-top7", url: "https://raw.githubusercontent.com/Biita/LibreTV_SourceList/main/libretv_top7_sources.json",
     alt: "https://cdn.jsdelivr.net/gh/Biita/LibreTV_SourceList@main/libretv_top7_sources.json" },
+  { name: "lubin776-cjlist", kind: "cjlist", url: "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/cjlist.txt",
+    alt: "https://cdn.jsdelivr.net/gh/lubin776/tvbox-api-backup@main/cjlist.txt" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
@@ -149,6 +151,19 @@ const parseReadmeTable = (text) => {
   return out;
 };
 
+// 解析 TVBox cjlist.txt 格式：名称|别名|type: 1|api: URL
+const parseCjList = (text) => {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*([^|]+?)\s*\|\s*([^|]*)\s*\|\s*type:\s*(\d+)\s*\|\s*api:\s*(\S+)\s*$/);
+    if (!m || m[3] !== '1') continue;
+    const url = m[4].trim().replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(url)) continue;
+    out.push({ name: m[1].trim(), url });
+  }
+  return out;
+};
+
 addVod(SEED_SOURCES);
 
 for (const up of UPSTREAMS) {
@@ -172,6 +187,8 @@ for (const up of UPSTREAMS) {
     let data;
     if (up.kind === "readme-table") {
       data = { sources: parseReadmeTable(text) };
+    } else if (up.kind === "cjlist") {
+      data = { sources: parseCjList(text) };
     } else {
       // 容错：去掉 JSON 尾随逗号（共享清单常见写法）
       data = normalizeData(JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")));
