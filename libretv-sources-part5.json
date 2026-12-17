@@ -1,0 +1,198 @@
+{
+  "name": "yingshi 合并订阅 · 第5部分（每日自动更新）",
+  "version": 2,
+  "sources": [
+    {
+      "name": "光速资源",
+      "url": "https://api.guangsuapi.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "金鹰资源",
+      "url": "https://jyzyapi.com/provide/vod/at/xml"
+    },
+    {
+      "name": "酷点资源",
+      "url": "https://kudian8.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "快播资源",
+      "url": "http://www.kuaibozy.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "乐活影视",
+      "url": "https://lehootv.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "闪电资源",
+      "url": "https://sdzyapi.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "淘片资源采集",
+      "url": "https://taopianapi.com/home/cjapi/as/mc/vod/xml"
+    },
+    {
+      "name": "卧龙资源站综合资源",
+      "url": "https://collect.wolongzyw.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "新浪资源",
+      "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/xml"
+    },
+    {
+      "name": "鱼乐资源",
+      "url": "https://api.yulecj.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "无尽资源",
+      "url": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/"
+    },
+    {
+      "name": "CK",
+      "url": "https://ckzy.me/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "番茄影院",
+      "url": "http://api.fqzy.cc/api.php"
+    },
+    {
+      "name": "91麻豆",
+      "url": "https://91md.me/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "草莓",
+      "url": "https://caiji.caomeiapi.com/inc/api.php"
+    },
+    {
+      "name": "大MM",
+      "url": "https://www.dmmapi.com/home/cjapi/asd2c7/mc10/vod/xml"
+    },
+    {
+      "name": "点点",
+      "url": "https://xx55zyapi.com/home/cjapi/ascf/mc10/vod/xml"
+    },
+    {
+      "name": "番号",
+      "url": "http://fhapi9.com/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "哥哥妹妹",
+      "url": "http://www.ggmmzy.com:9999/inc/xml"
+    },
+    {
+      "name": "花魁",
+      "url": "https://caiji.huakuiapi.com/inc/api.php"
+    },
+    {
+      "name": "精工厂",
+      "url": "https://jgczyapi.com/home/cjapi/kld2/mc10/vod/xml"
+    },
+    {
+      "name": "久久",
+      "url": "http://99zy.pw/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "裤兜",
+      "url": "https://kudouzy.com/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "酷豆",
+      "url": "https://api.kdapi.info/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "老鸭",
+      "url": "https://api.apilyzy.com/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "乐播",
+      "url": "https://lbapi9.com/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "乐鱼",
+      "url": "https://leyuzy.cc/inc/zyapimac.php"
+    },
+    {
+      "name": "奶茶",
+      "url": "https://caiji.naichaapi.com/inc/api.php"
+    },
+    {
+      "name": "葡萄",
+      "url": "https://caiji.putaozy.net/inc/api.php"
+    },
+    {
+      "name": "色猫",
+      "url": "https://api.maozyapi.com/inc/api.php"
+    },
+    {
+      "name": "色窝",
+      "url": "https://sewozyapi.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "鲨鱼",
+      "url": "https://shayuapi.com/api.php/Seacms/vod/"
+    },
+    {
+      "name": "水蜜桃",
+      "url": "http://51smt4.xyz/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "丝袜",
+      "url": "https://siwazyw.cc/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "探探",
+      "url": "https://apittzy.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "天噜啦",
+      "url": "http://www.987caiji.com/api/max.php"
+    },
+    {
+      "name": "吾爱",
+      "url": "https://52zyapi.com/home/cjapi/asda/mc10/vod/xml"
+    },
+    {
+      "name": "小姐姐",
+      "url": "https://xjjzyapi.com/home/cjapi/askl/mc10/vod/xml"
+    },
+    {
+      "name": "秀色",
+      "url": "https://api.xiuseapi.com/api.php/provide/vod/at/xml"
+    },
+    {
+      "name": "影库",
+      "url": "https://api.ykapi.net/api.php/provide/vod/at/xml/"
+    },
+    {
+      "name": "523资源",
+      "url": "https://caiji.523zyw.com/inc/seacmsapi.php"
+    },
+    {
+      "name": "KK资源网",
+      "url": "https://kkzy.me/api.php/provide/vod/at/xmlsea"
+    },
+    {
+      "name": "博天堂资源站",
+      "url": "http://bttcj.com/inc/sapi.php"
+    },
+    {
+      "name": "富二代资源",
+      "url": "http://f2dcj6.com/sapi/?ac=videolist"
+    },
+    {
+      "name": "字幕组资源",
+      "url": "http://zmcj88.com/sapi/?ac=videolist"
+    },
+    {
+      "name": "利来资源",
+      "url": "http://llzxcj.com/inc/api.php?ac=videolist"
+    },
+    {
+      "name": "名优馆资源",
+      "url": "http://mygzycj.com/sapi.php?ac=videolist"
+    },
+    {
+      "name": "芒果资源",
+      "url": "https://mgzyz1.com/api.php"
+    }
+  ]
+}
