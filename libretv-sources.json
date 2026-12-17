@@ -127,7 +127,8 @@
     },
     {
       "name": "🎬暴风资源",
-      "url": "https://bfzy2.tv/api.php/provide/vod"
+      "url": "https://bfzyapi.com/api.php/provide/vod",
+      "detail": "https://bfzy.tv"
     },
     {
       "name": "🎬最大资源",
@@ -175,6 +176,10 @@
       "detail": "https://bdzy1.com"
     },
     {
+      "name": "🎬暴风资源",
+      "url": "https://bfzy2.tv/api.php/provide/vod"
+    },
+    {
       "name": "非凡资源（备用）",
       "url": "https://ffzy5.tv/api.php/provide/vod"
     },
@@ -185,10 +190,6 @@
     {
       "name": "麒麟资源",
       "url": "https://www.qlys.cc/api.php/provide/vod"
-    },
-    {
-      "name": "暴风资源",
-      "url": "https://bfzyapi.com/api.php/provide/vod"
     },
     {
       "name": "无尽资源",

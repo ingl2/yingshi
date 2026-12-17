@@ -1,8 +1,9 @@
 // 每日自动合并上游 LibreTV 订阅到本仓库 libretv-sources.json
-// 顺序：本地种子（17 源）优先 -> haojun -> erxuw196，按规范化 URL 去重
+// 顺序：本地种子（17 源）优先 -> ljfbin2 -> haojun -> erxuw196，按规范化 URL 去重
 import { writeFile } from "node:fs/promises";
 
 const UPSTREAMS = [
+  { name: "ljfbin2", url: "https://raw.githubusercontent.com/ljfbin2/tv-sources/main/sources.json" },
   { name: "haojun19980728-prog", url: "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json" },
   { name: "erxuw196", url: "https://raw.githubusercontent.com/erxuw196/libretv-sources/main/libretv-sources.json" },
 ];
