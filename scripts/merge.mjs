@@ -1,6 +1,6 @@
 // 每日自动合并上游 LibreTV 订阅到本仓库 libretv-sources.json
 // 顺序：本地种子（17 源）优先 -> ljfbin2 -> rss1126（实测清单）-> haojun -> erxuw196，按规范化 URL 去重
-import { writeFile } from "node:fs/promises";
+import { writeFile, unlink } from "node:fs/promises";
 
 // 顺序按质量排：实测/自动同步的靠前占满 100 上限，手动快照(死源多)靠后
 // 每个上游可带 alt 备选镜像（jsDelivr），主地址失败时自动切换
@@ -40,8 +40,9 @@ const SEED_SOURCES = [
   { name: "新浪", url: "https://api.xinlangapi.com/xinlangapi.php/provide/vod" },
 ];
 
-const LIMIT_VOD = 100;   // LibreTV 点播源上限
-const LIMIT_LIVE = 50;   // LibreTV 直播源上限
+const LIMIT_VOD = 200;   // 收集上限（LibreTV 单订阅文件上限 100，超出部分写入 part2 订阅）
+const LIMIT_VOD_FILE1 = 100; // LibreTV 单个订阅文件的点播上限
+const LIMIT_LIVE = 50;   // LibreTV 单订阅直播上限
 
 const norm = (u) => String(u).trim().replace(/\/+$/, "").replace(/[?#].*$/, "").replace(/^http:/i, "https:").toLowerCase();
 
@@ -119,12 +120,24 @@ for (const up of UPSTREAMS) {
   }
 }
 
-const out = {
+// 分两个订阅文件输出：LibreTV 单文件点播上限 100，第 101 条起写入 part2（订阅两次即可全量导入）
+const part1 = sources.slice(0, LIMIT_VOD_FILE1);
+const part2 = sources.slice(LIMIT_VOD_FILE1);
+const out1 = {
   name: "yingshi 合并订阅（每日自动更新）",
   version: 2,
-  sources,
+  sources: part1,
   ...(liveSources.length ? { liveSources } : {}),
 };
-
-await writeFile("libretv-sources.json", JSON.stringify(out, null, 2) + "\n", "utf8");
-console.log(`完成：点播 ${sources.length} / ${LIMIT_VOD}，直播 ${liveSources.length} / ${LIMIT_LIVE}`);
+await writeFile("libretv-sources.json", JSON.stringify(out1, null, 2) + "\n", "utf8");
+if (part2.length > 0) {
+  const out2 = {
+    name: "yingshi 合并订阅 · 补充（每日自动更新）",
+    version: 2,
+    sources: part2,
+  };
+  await writeFile("libretv-sources-part2.json", JSON.stringify(out2, null, 2) + "\n", "utf8");
+} else {
+  await unlink("libretv-sources-part2.json").catch(() => {});
+}
+console.log(`完成：点播共 ${sources.length}（主文件 ${part1.length} + 补充 ${part2.length}），直播 ${liveSources.length}`);
