@@ -33,13 +33,21 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 https://raw.githubusercontent.com/ingl2/yingshi/main/ai-drama-sources.json
 ```
 
-内容（3 个源，均为苹果CMS maccms10 标准接口，已实测列表与详情都返回 `code: 1` 且带播放链）：
+内容（11 个源，均为苹果CMS maccms10 标准接口，已实测列表与详情都返回 `code: 1` 且带播放链）：
 
-| 源名称 | 接口地址 | 站内短剧分类 | 站点总量 |
-| --- | --- | --- | --- |
-| 魔都资源 | `https://mdzyapi.com/api.php/provide/vod` | `42` = AI漫剧，`38` = 短剧 | 93479 |
-| 百度资源 | `https://api.apibdzy.com/api.php/provide/vod` | `54` = ai短剧 | 50134 |
-| 精品资源 | `https://www.jingpinx.com/api.php/provide/vod` | `42` = AI短剧（成人向） | 72621 |
+| 源名称 | 接口地址 | 站内短剧分类 | 站点总量 | 成人向 |
+| --- | --- | --- | --- | --- |
+| 魔都资源 | `https://mdzyapi.com/api.php/provide/vod` | `42` = AI漫剧，`38` = 短剧 | 93479 | 否 |
+| 百度资源 | `https://api.apibdzy.com/api.php/provide/vod` | `54` = ai短剧 | 50134 | 否 |
+| 精品资源 | `https://www.jingpinx.com/api.php/provide/vod` | `42` = AI短剧 | 72621 | 是 |
+| JP98资源 | `https://jp98.vip/api.php/provide/vod/` | `57` = AI短剧 | 8294 | 是 |
+| 黄色仓库 | `https://hsckzy.vip/api.php/provide/vod/` | `43` = AI短剧，`29` = AI换脸 | 72711 | 是 |
+| U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod` | `32` = 短剧 | 62296 | 否 |
+| OK资源网 | `https://api.okzyw.net/api.php/provide/vod` | `73` = 擦边短剧，`75` = 漫剧 | 127207 | 否 |
+| 麒麟短剧 | `https://api.wujinapi.me/api.php/provide/vod` | `41` = 短剧，`62` = 擦边短剧，`63` = 漫剧 | 127579 | 否 |
+| 新浪资源 | `https://api.xinlangapi.com/xinlangapi.php/provide/vod` | `24` = 短剧，`56` = 擦边短剧，`57` = AI漫剧 | 121237 | 否 |
+| 牛牛资源 | `https://api.niuniuzy.me/api.php/provide/vod` | `54` = 爽文短剧，`73` = 擦边短剧，`75` = 漫剧 | 127252 | 否 |
+| 优质资源 | `https://api.yzzy-api.com/inc/apijson.php` | `83` = 短剧大全，`95` = 漫剧，`117` = AI漫剧 | 111933 | 否 |
 
 使用要点：
 
@@ -98,3 +106,25 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/ai-drama-sources.json
 ## 手动触发
 
 Actions 页面 → **Update LibreTV sources** → **Run workflow** 可随时手动刷新。
+
+
+## 参考入口：没有采集接口（LibreTV 订阅接不进去）
+
+以下站点为网页版 / Spider 源，没有苹果CMS `api.php/provide/vod` 接口，无法写进 LibreTV 订阅，仅作手动查找入口：
+
+| 站名 | 入口 | 说明 |
+| --- | --- | --- |
+| 黄豆短剧 | `https://www.huangdoudjdrama.com.cn/` | 站源 `huangdoudj.com`，FongMi `type:3` 的 `黄豆短剧.py`（静态 HTML + `/play/` 取 m3u8），无采集接口 |
+| 黄果短剧 | `https://huangguoai.com` | FongMi `type:3` 源 `SikROo/huangguo-spider` 的 `huangguo_web_spider.js`（HTML 解析 + 内嵌 JSON），无 `api.php` 接口 |
+| 香蕉短剧 | `https://worth.mzudozli.cc/ai-chengren-duanju` | AI成人短剧专区，网页版 |
+| 麻豆传媒 AI成人短剧 | `https://nezha234.com` | 麻豆传媒 AI 成人原创短剧，网页版 |
+| 天天热瓜 AI成人短剧 | `https://ttrgw.com/category/aichengduanju/` | AI成人短剧频道 |
+
+## 其他可用资源站（带短剧 / AI漫剧分类）
+
+除上面 11 个已进订阅的源外，下列站点同样为 maccms10 接口，实测列表与详情均返回 `code: 1` 且带播放链，但未纳入订阅文件（按需手动添加）：
+
+| 站名 | 接口 | 短剧/AI 分类 |
+| --- | --- | --- |
+| 猫眼资源 | `https://api.maoyanapi.top/api.php/provide/vod` | 46~53 共 8 个短剧分类（爽文/都市/悬疑/穿越/古装/反转/女频/逆袭） |
+| 155资源 | `https://155api.com/api.php/provide/vod` | 5 = AI换脸，成人向 |
