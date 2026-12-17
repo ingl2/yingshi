@@ -193,6 +193,10 @@
     {
       "name": "芒果资源",
       "url": "https://mgzyz1.com/api.php"
+    },
+    {
+      "name": "360资源(备用域名)",
+      "url": "https://360zy.net/api.php/provide/vod"
     }
   ]
 }

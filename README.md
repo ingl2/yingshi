@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part3.json
 # 第 4 部分：点播 100 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part4.json
 
-# 第 5 部分：点播 48 个
+# 第 5 部分：点播 49 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 ```
 
@@ -27,11 +27,11 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 
 ## 当前内容
 
-- 点播源：448 个（五文件合计，按规范化 URL 去重无交叉）
+- 点播源：449 个（五文件合计，按规范化 URL 去重无交叉）
 - 直播源：38 条 M3U 播放列表（仅在主文件）
 - 格式：LibreTV-SourceList `version: 2`；上游自带的 `isAdult` 标记原样保留（不主动推断，不过滤）
 
-## 上游（16 路，每天随工作流刷新）
+## 上游（17 路，每天随工作流刷新）
 
 按合并顺序（实测/自动更新的靠前占位）：
 
@@ -51,6 +51,7 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 14. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `source.json` — 精选清单
 15. [ZhaoYunxiong/MaccmsResources](https://github.com/ZhaoYunxiong/MaccmsResources) 的 `Site.json` — 19 源
 16. [ZhaoYunxiong/MaccmsResources](https://github.com/ZhaoYunxiong/MaccmsResources) 的 `R18.json` — 36 源（含成人内容，全量收录）
+17. [poor-admin/poor-admin.github.io](https://github.com/poor-admin/poor-admin.github.io) — 12 源静态补充（净增 1 个备用域名）
 
 外加本地 17 源种子（ximishan 合集）优先保留，任何情况下不丢。
 

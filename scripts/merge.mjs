@@ -34,6 +34,7 @@ const UPSTREAMS = [
     alt: "https://cdn.jsdelivr.net/gh/cms-player/vod-source@main/source.json" },
   { name: "ZhaoYunxiong-Site", url: "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/Site.json" },
   { name: "ZhaoYunxiong-R18", url: "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/R18.json" },
+  { name: "poor-admin(静态补充)", url: "https://raw.githubusercontent.com/poor-admin/poor-admin.github.io/main/libretv-sources.json" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
