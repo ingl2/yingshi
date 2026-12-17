@@ -197,6 +197,91 @@
     {
       "name": "360资源(备用域名)",
       "url": "https://360zy.net/api.php/provide/vod"
+    },
+    {
+      "name": "山海资源",
+      "url": "https://zy.sh0o.cn/api.php/provide/vod",
+      "detail": "https://sh0o.cn"
+    },
+    {
+      "name": "豪华资源",
+      "url": "https://jjpz.hafrey.dpdns.org/?url=https://hhzyapi.com/api.php/provide/vod",
+      "detail": "https://hhzyapi.com"
+    },
+    {
+      "name": "AIvin",
+      "url": "http://lbapiby.com/api.php/provide/vod",
+      "detail": "http://lbapiby.com"
+    },
+    {
+      "name": "souavZY",
+      "url": "https://api.souavzy.vip/api.php/provide/vod",
+      "detail": "https://souavzy.vip"
+    },
+    {
+      "name": "优优资源",
+      "url": "https://www.yyzywcj.com/api.php/provide/vod",
+      "detail": "https://yyzywcj.com"
+    },
+    {
+      "name": "最色资源",
+      "url": "https://api.zuiseapi.com/api.php/provide/vod",
+      "detail": "https://zuiseapi.com"
+    },
+    {
+      "name": "幸资源",
+      "url": "https://xzybb2.com/api.php/provide/vod",
+      "detail": "https://xzybb2.com"
+    },
+    {
+      "name": "杏吧资源",
+      "url": "https://xingba111.com/api.php/provide/vod",
+      "detail": "https://xingba111.com"
+    },
+    {
+      "name": "百万资源",
+      "url": "https://api.bwzyz.com/api.php/provide/vod",
+      "detail": "https://bwzyz.com"
+    },
+    {
+      "name": "无限资源",
+      "url": "https://api.wuxianzy.net/api.php/provide/vod",
+      "detail": "https://wuxianzy.net"
+    },
+    {
+      "name": "蜂巢片库",
+      "url": "https://api.fczy888.me/api.php/provide/vod",
+      "detail": "https://fczy888.me"
+    },
+    {
+      "name": "腾讯云VOD",
+      "url": "https://www.tencentcloud.com/product/vod",
+      "detail": "https://www.tencentcloud.com/product/vod"
+    },
+    {
+      "name": "哔哩哔哩",
+      "url": "https://api.bilibili.com",
+      "detail": "https://www.bilibili.com"
+    },
+    {
+      "name": "OK资源",
+      "url": "https://okzyw9.com/api.php/provide/vod",
+      "detail": "https://okzyw9.com"
+    },
+    {
+      "name": "宝片资源",
+      "url": "https://zpsps.com/api.php/provide/vod",
+      "detail": "https://zpsps.com"
+    },
+    {
+      "name": "小黄人资源",
+      "url": "https://iqyi.xiaohuangrentv.com/api.php/provide/vod",
+      "detail": "https://iqyi.xiaohuangrentv.com"
+    },
+    {
+      "name": "小猫咪资源",
+      "url": "https://zy.xmm.hk/api.php/provide/vod",
+      "detail": "https://zy.xmm.hk"
     }
   ]
 }

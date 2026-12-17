@@ -35,6 +35,10 @@ const UPSTREAMS = [
   { name: "ZhaoYunxiong-Site", url: "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/Site.json" },
   { name: "ZhaoYunxiong-R18", url: "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/R18.json" },
   { name: "poor-admin(静态补充)", url: "https://raw.githubusercontent.com/poor-admin/poor-admin.github.io/main/libretv-sources.json" },
+  { name: "shijianus-config", url: "https://raw.githubusercontent.com/shijianus/moontv-source/main/config.json",
+    alt: "https://cdn.jsdelivr.net/gh/shijianus/moontv-source@main/config.json" },
+  { name: "shijianus-films", url: "https://raw.githubusercontent.com/shijianus/moontv-source/main/config-films.json",
+    alt: "https://cdn.jsdelivr.net/gh/shijianus/moontv-source@main/config-films.json" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
