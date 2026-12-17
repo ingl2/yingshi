@@ -28,6 +28,10 @@ const UPSTREAMS = [
   { name: "ximishan(README表格)", kind: "readme-table",
     url: "https://raw.githubusercontent.com/ximishan/LibreTV-api-source/main/README.md",
     alt: "https://cdn.jsdelivr.net/gh/ximishan/LibreTV-api-source@main/README.md" },
+  { name: "cms-player-scorpio(446源)", url: "https://raw.githubusercontent.com/cms-player/vod-source/main/public/scorpio.json",
+    alt: "https://cdn.jsdelivr.net/gh/cms-player/vod-source@main/public/scorpio.json" },
+  { name: "cms-player-source", url: "https://raw.githubusercontent.com/cms-player/vod-source/main/source.json",
+    alt: "https://cdn.jsdelivr.net/gh/cms-player/vod-source@main/source.json" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留
@@ -105,6 +109,19 @@ const normalizeData = (data) => {
       .map((v) => ({ name: v.name || new URL(v.api).hostname, url: v.api, ...(v.detail ? { detail: v.detail } : {}) }));
     return { sources: list };
   }
+  // 裸数组 [{ name, api|url, detail?, isAdult? }]（如 cms-player 格式）
+  if (Array.isArray(data)) {
+    const list = data
+      .filter((v) => v && typeof v === "object")
+      .map((v) => ({
+        name: v.name,
+        url: typeof v.url === "string" ? v.url : v.api,
+        ...(typeof v.detail === "string" ? { detail: v.detail } : {}),
+        ...(v.isAdult === true ? { isAdult: true } : {}),
+      }))
+      .filter((v) => typeof v.url === "string" && /^https?:\/\//i.test(v.url));
+    return { sources: list };
+  }
   return data;
 };
 
@@ -145,7 +162,8 @@ for (const up of UPSTREAMS) {
     if (up.kind === "readme-table") {
       data = { sources: parseReadmeTable(text) };
     } else {
-      data = normalizeData(JSON.parse(text));
+      // 容错：去掉 JSON 尾随逗号（共享清单常见写法）
+      data = normalizeData(JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")));
     }
     const before = sources.length;
     addVod(data.sources);

@@ -10,19 +10,25 @@ LibreTV 单个订阅文件最多 100 个点播源，因此按需拆分为多个�
 # 第 1 部分：点播 100 个 + 直播 38 条
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources.json
 
-# 第 2 部分：点播 50 个
+# 第 2 部分：点播 100 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part2.json
+
+# 第 3 部分：点播 100 个
+https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part3.json
+
+# 第 4 部分：点播 97 个
+https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part4.json
 ```
 
 在 LibreTV 中进入 **设置 → 源管理 → 数据源订阅**，逐个粘贴地址点「订阅」，并把每条订阅的刷新周期设为 **1 天** 即可全自动使用，无需重复导入。源总量超过 100 时脚本会自动输出更多分片（part3、part4…，最多 9 个文件 = 900 源）。
 
 ## 当前内容
 
-- 点播源：150 个（两文件合计，按规范化 URL 去重无交叉）
+- 点播源：397 个（四文件合计，按规范化 URL 去重无交叉）
 - 直播源：38 条 M3U 播放列表（仅在主文件）
 - 格式：LibreTV-SourceList `version: 2`；成人源自动标 `isAdult`（受「成人内容过滤」开关控制）
 
-## 上游（12 路，每天随工作流刷新）
+## 上游（14 路，每天随工作流刷新）
 
 按合并顺序（实测/自动更新的靠前占位）：
 
@@ -38,6 +44,8 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part2.json
 10. [RareTone/libretv-sources](https://github.com/RareTone/libretv-sources) — 自动校验清单
 11. erxuw196 历史快照（提交 `56a7173`）— 保留增量
 12. [ximishan/LibreTV-api-source](https://github.com/ximishan/LibreTV-api-source) — README 表格自动解析
+13. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `scorpio.json` — 446 条大清单（⭐276，排位靠后不挤占实测源名额）
+14. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `source.json` — 精选清单
 
 外加本地 17 源种子（ximishan 合集）优先保留，任何情况下不丢。
 
