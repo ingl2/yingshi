@@ -79,8 +79,7 @@ const addVod = (list) => {
     if (seenVod.has(k)) continue;
     seenVod.add(k);
     const nm = s.name || new URL(s.url).hostname;
-    const adult = s.isAdult === true || ADULT_RE.test(nm);
-    sources.push({ name: nm, url: s.url, ...(s.detail ? { detail: s.detail } : {}), ...(adult ? { isAdult: true } : {}) });
+    sources.push({ name: nm, url: s.url, ...(s.detail ? { detail: s.detail } : {}) });
   }
 };
 
@@ -96,8 +95,6 @@ const addLive = (list) => {
     liveSources.push({ name: s.name || new URL(s.url).hostname, url: s.url, ...(s.epg ? { epg: s.epg } : {}) });
   }
 };
-
-const ADULT_RE = /🔞|成人|福利|里番|无码|情色|伦理|黄片|色情/i;
 
 // 兼容 moontv/LunaTV 的 api_site 格式：{ cache_time, api_site: { key: { name, api, detail } } }
 const normalizeData = (data) => {
