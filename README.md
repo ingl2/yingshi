@@ -25,6 +25,29 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 
 在 LibreTV 中进入 **设置 → 源管理 → 数据源订阅**，逐个粘贴地址点「订阅」，并把每条订阅的刷新周期设为 **1 天** 即可全自动使用，无需重复导入。源总量超过 100 时脚本会自动输出更多分片（part6、part7…，最多 9 个文件 = 900 源）。
 
+## AI 短剧 / AI 漫剧 专用订阅（独立，不与主订阅混合）
+
+单独一个文件，与上面的主订阅完全分离。只想看 AI 短剧、AI 漫剧、竖屏短剧时订阅这一个即可，不需要和主订阅混在一起。
+
+```
+https://raw.githubusercontent.com/ingl2/yingshi/main/ai-drama-sources.json
+```
+
+内容（2 个源，均为苹果CMS maccms10 标准接口，已实测列表与详情都返回 `code: 1` 且带播放链）：
+
+| 源名称 | 接口地址 | 站内短剧分类 | 站点总量 |
+| --- | --- | --- | --- |
+| 魔都资源 | `https://mdzyapi.com/api.php/provide/vod` | `42` = AI漫剧，`38` = 短剧 | 93479 |
+| 百度资源 | `https://api.apibdzy.com/api.php/provide/vod` | `54` = ai短剧 | 50134 |
+
+使用要点：
+
+- LibreTV 订阅只认接口地址，不认分类号，订阅后是整站内容；AI 漫剧 / 短剧是其中的分类。在 LibreTV 里按分类筛选或直接搜剧名即可定位到这部分内容。
+- 想看 AI 漫剧专题时，可直接打开分类页核对内容：`https://mdzyapi.com/list42-62/`（AI漫剧列表）、`https://apidanaizi.com` 的 AI 短剧区。
+- 该文件由 `scripts/merge-ai.mjs` 生成，随同一条 GitHub Actions 工作流每天 UTC 20:30（北京 04:30）复查一次，接口挂掉会自动从列表里剔除。
+- 只有接口地址，没有片源文件，也没有被聚合方的账号信息。
+
+
 ## 当前内容
 
 - 点播源：480 个（五文件合计，按规范化 URL 去重无交叉）
