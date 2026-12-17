@@ -10,7 +10,7 @@ LibreTV 单个订阅文件最多 100 个点播源，因此按需拆分为多个�
 # 第 1 部分：点播 100 个 + 直播 38 条
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources.json
 
-# 第 2 部分：点播 33 个
+# 第 2 部分：点播 50 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part2.json
 ```
 
@@ -18,22 +18,26 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part2.json
 
 ## 当前内容
 
-- 点播源：133 个（两文件合计，按规范化 URL 去重无交叉）
+- 点播源：150 个（两文件合计，按规范化 URL 去重无交叉）
 - 直播源：38 条 M3U 播放列表（仅在主文件）
 - 格式：LibreTV-SourceList `version: 2`；成人源自动标 `isAdult`（受「成人内容过滤」开关控制）
 
-## 上游（8 路，每天随工作流刷新）
+## 上游（12 路，每天随工作流刷新）
 
 按合并顺序（实测/自动更新的靠前占位）：
 
 1. [rss1126/libretv-sources](https://github.com/rss1126/libretv-sources) — 月度逐条实测清单（jsDelivr 固定 sha 地址）
 2. [erxuw196/libretv-sources](https://github.com/erxuw196/libretv-sources) — 每日 GitHub Actions 实测淘汰坏源
-3. [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) — 69 源，带自动同步（`api_site` 格式自动转换）
-4. [smallmain/moontv-aggr-config](https://github.com/smallmain/moontv-aggr-config) — 聚合配置 + 每日健康报告（`api_site` 格式）
-5. [ljfbin2/tv-sources](https://github.com/ljfbin2/tv-sources) — 标准格式 28 源 + 2 直播
-6. [haojun19980728-prog/libretv-source-list](https://github.com/haojun19980728-prog/libretv-source-list) — 人工合并快照
-7. erxuw196 历史快照（提交 `56a7173`）— 保留增量
-8. [ximishan/LibreTV-api-source](https://github.com/ximishan/LibreTV-api-source) — README 表格自动解析
+3. [loloshilele/libretv-sources](https://github.com/loloshilele/libretv-sources) — 每 6 小时测活重建
+4. [e915779-rgb/libretv-sources](https://github.com/e915779-rgb/libretv-sources) — 每日探活生成
+5. [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) — 69 源，带自动同步（`api_site` 格式自动转换）
+6. [smallmain/moontv-aggr-config](https://github.com/smallmain/moontv-aggr-config) — 聚合配置 + 每日健康报告（`api_site` 格式）
+7. [ljfbin2/tv-sources](https://github.com/ljfbin2/tv-sources) — 标准格式 28 源 + 2 直播
+8. [haojun19980728-prog/libretv-source-list](https://github.com/haojun19980728-prog/libretv-source-list) — 人工合并快照
+9. [lurenXYN/libretv-sources](https://github.com/lurenXYN/libretv-sources) — 成人向补充（adult.json）
+10. [RareTone/libretv-sources](https://github.com/RareTone/libretv-sources) — 自动校验清单
+11. erxuw196 历史快照（提交 `56a7173`）— 保留增量
+12. [ximishan/LibreTV-api-source](https://github.com/ximishan/LibreTV-api-source) — README 表格自动解析
 
 外加本地 17 源种子（ximishan 合集）优先保留，任何情况下不丢。
 
