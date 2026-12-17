@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T18:45:49.557Z",
+  "generatedAt": "2026-12-17T18:49:29.445Z",
   "note": "AI短剧 / AI漫剧 专用数据源，与主订阅分离；分类号：魔都42=AI漫剧 38=短剧，百度54=ai短剧",
   "sources": [
     {
@@ -12,6 +12,11 @@
       "name": "百度资源(ai短剧54)",
       "api": "https://api.apibdzy.com/api.php/provide/vod",
       "isAdult": false
+    },
+    {
+      "name": "精品资源(AI短剧42)",
+      "api": "https://www.jingpinx.com/api.php/provide/vod",
+      "isAdult": true
     }
   ],
   "liveSources": []

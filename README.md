@@ -33,17 +33,19 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 https://raw.githubusercontent.com/ingl2/yingshi/main/ai-drama-sources.json
 ```
 
-内容（2 个源，均为苹果CMS maccms10 标准接口，已实测列表与详情都返回 `code: 1` 且带播放链）：
+内容（3 个源，均为苹果CMS maccms10 标准接口，已实测列表与详情都返回 `code: 1` 且带播放链）：
 
 | 源名称 | 接口地址 | 站内短剧分类 | 站点总量 |
 | --- | --- | --- | --- |
 | 魔都资源 | `https://mdzyapi.com/api.php/provide/vod` | `42` = AI漫剧，`38` = 短剧 | 93479 |
 | 百度资源 | `https://api.apibdzy.com/api.php/provide/vod` | `54` = ai短剧 | 50134 |
+| 精品资源 | `https://www.jingpinx.com/api.php/provide/vod` | `42` = AI短剧（成人向） | 72621 |
 
 使用要点：
 
 - LibreTV 订阅只认接口地址，不认分类号，订阅后是整站内容；AI 漫剧 / 短剧是其中的分类。在 LibreTV 里按分类筛选或直接搜剧名即可定位到这部分内容。
 - 想看 AI 漫剧专题时，可直接打开分类页核对内容：`https://mdzyapi.com/list42-62/`（AI漫剧列表）、`https://apidanaizi.com` 的 AI 短剧区。
+- 精品资源整站为成人向站点，其 `42` 号分类就是 AI短剧，全站 72621 部、AI短剧分类 4257 部 213 页，该源在订阅里带 `isAdult: true`。LibreTV 若开着「成人内容过滤」开关，这个源会被跳过，需要在客户端自行关闭该开关。
 - 该文件由 `scripts/merge-ai.mjs` 生成，随同一条 GitHub Actions 工作流每天 UTC 20:30（北京 04:30）复查一次，接口挂掉会自动从列表里剔除。
 - 只有接口地址，没有片源文件，也没有被聚合方的账号信息。
 

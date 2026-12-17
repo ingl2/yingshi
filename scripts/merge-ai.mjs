@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 const CANDIDATES = [
   { name: "魔都资源(AI漫剧42/短剧38)", api: "https://mdzyapi.com/api.php/provide/vod", cat: "42:AI漫剧 38:短剧", total: 93479, rank: 0 },
   { name: "百度资源(ai短剧54)", api: "https://api.apibdzy.com/api.php/provide/vod", cat: "54:ai短剧", total: 50134, rank: 1 },
+  { name: "精品资源(AI短剧42)", api: "https://www.jingpinx.com/api.php/provide/vod", cat: "42:AI短剧", total: 72621, rank: 2, adult: true },
 ];
 
 async function fetchJson(url, timeout = 20000) {
@@ -38,7 +39,7 @@ for (const c of CANDIDATES.sort((a, b) => a.rank - b.rank)) {
   console.log("[" + c.name + "] " + (p.ok ? "OK " : "FAIL ") + p.reason);
   if (!p.ok) continue;
   seen.add(base);
-  out.push({ name: c.name, api: base, isAdult: false, sort: c.rank });
+  out.push({ name: c.name, api: base, isAdult: !!c.adult, sort: c.rank });
 }
 
 const doc = {
