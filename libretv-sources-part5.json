@@ -282,6 +282,62 @@
       "name": "小猫咪资源",
       "url": "https://zy.xmm.hk/api.php/provide/vod",
       "detail": "https://zy.xmm.hk"
+    },
+    {
+      "name": "39影视",
+      "url": "http://39kan.com/api.php/provide/vod"
+    },
+    {
+      "name": "唐人街",
+      "url": "http://tangrenjie.tv/api.php/provide/vod"
+    },
+    {
+      "name": "唐人街",
+      "url": "http://tangrenjie.tv/api.php/provide/vod/at/xm"
+    },
+    {
+      "name": "飞速资源",
+      "url": "http://feisuzy.com/api.php/provide/vod"
+    },
+    {
+      "name": "网民电影",
+      "url": "http://prinevillesda.org/api.php/provide/vod"
+    },
+    {
+      "name": "黑木耳|点播",
+      "url": "https://www.heimuer.tv/api.php/provide/vod"
+    },
+    {
+      "name": "刺桐|点播",
+      "url": "http://ys9.cttv.vip/api.php/provide/vod/"
+    },
+    {
+      "name": "官网|点播",
+      "url": "http://gwcms.cttv.vip/api.php/provide/vod/"
+    },
+    {
+      "name": "业余|点播",
+      "url": "https://yyff.540734621.xyz/api.php/provide/vod/"
+    },
+    {
+      "name": "四九|点播",
+      "url": "https://49zyw.com/api.php/provide/vod/"
+    },
+    {
+      "name": "快看|点播",
+      "url": "https://www.kuaikan-api.com/api.php/provide/vod/"
+    },
+    {
+      "name": "熊掌|点播",
+      "url": "https://xzcjz.com/api.php/provide/vod/"
+    },
+    {
+      "name": "奇虎|点播",
+      "url": "https://caiji.qhzyapi.com/api.php/provide/vod/"
+    },
+    {
+      "name": "快云|点播",
+      "url": "https://www.kuaiyunzy.com/api.php/provide/vod/"
     }
   ]
 }

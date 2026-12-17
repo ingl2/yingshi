@@ -39,6 +39,10 @@ const UPSTREAMS = [
     alt: "https://cdn.jsdelivr.net/gh/shijianus/moontv-source@main/config.json" },
   { name: "shijianus-films", url: "https://raw.githubusercontent.com/shijianus/moontv-source/main/config-films.json",
     alt: "https://cdn.jsdelivr.net/gh/shijianus/moontv-source@main/config-films.json" },
+  { name: "Biita-libretv_sources", url: "https://raw.githubusercontent.com/Biita/LibreTV_SourceList/main/libretv_sources.json",
+    alt: "https://cdn.jsdelivr.net/gh/Biita/LibreTV_SourceList@main/libretv_sources.json" },
+  { name: "Biita-top7", url: "https://raw.githubusercontent.com/Biita/LibreTV_SourceList/main/libretv_top7_sources.json",
+    alt: "https://cdn.jsdelivr.net/gh/Biita/LibreTV_SourceList@main/libretv_top7_sources.json" },
 ];
 
 // 本仓库自有种子源（ximishan 接口合集 17 源），任何情况下都保留

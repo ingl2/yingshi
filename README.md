@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part3.json
 # 第 4 部分：点播 100 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part4.json
 
-# 第 5 部分：点播 66 个
+# 第 5 部分：点播 80 个
 https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 ```
 
@@ -27,11 +27,11 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 
 ## 当前内容
 
-- 点播源：466 个（五文件合计，按规范化 URL 去重无交叉）
+- 点播源：480 个（五文件合计，按规范化 URL 去重无交叉）
 - 直播源：38 条 M3U 播放列表（仅在主文件）
-- 格式：LibreTV-SourceList `version: 2`；上游自带的 `isAdult` 标记原样保留（不主动推断，不过滤）
+- 格式：LibreTV-SourceList `version: 2`；上游自带的 `isAdult` 标记原样保留（不过滤、不主动推断）
 
-## 上游（19 路，每天随工作流刷新）
+## 上游（21 路，每天随工作流刷新）
 
 按合并顺序（实测/自动更新的靠前占位）：
 
@@ -47,13 +47,15 @@ https://raw.githubusercontent.com/ingl2/yingshi/main/libretv-sources-part5.json
 10. [RareTone/libretv-sources](https://github.com/RareTone/libretv-sources) — 自动校验清单
 11. erxuw196 历史快照（提交 `56a7173`）— 保留增量
 12. [ximishan/LibreTV-api-source](https://github.com/ximishan/LibreTV-api-source) — README 表格自动解析
-13. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `scorpio.json` — 446 条大清单（⭐276，排位靠后不挤占实测源名额）
+13. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `scorpio.json` — 446 条大清单（⭐276）
 14. [cms-player/vod-source](https://github.com/cms-player/vod-source) 的 `source.json` — 精选清单
 15. [ZhaoYunxiong/MaccmsResources](https://github.com/ZhaoYunxiong/MaccmsResources) 的 `Site.json` — 19 源
 16. [ZhaoYunxiong/MaccmsResources](https://github.com/ZhaoYunxiong/MaccmsResources) 的 `R18.json` — 36 源（含成人内容，全量收录）
-17. [poor-admin/poor-admin.github.io](https://github.com/poor-admin/poor-admin.github.io) — 12 源静态补充（净增 1 个备用域名）
+17. [poor-admin/poor-admin.github.io](https://github.com/poor-admin/poor-admin.github.io) — 12 源静态补充
 18. [shijianus/moontv-source](https://github.com/shijianus/moontv-source) 的 `config.json` — 65 源
 19. [shijianus/moontv-source](https://github.com/shijianus/moontv-source) 的 `config-films.json` — 64 源
+20. [Biita/LibreTV_SourceList](https://github.com/Biita/LibreTV_SourceList) 的 `libretv_sources.json` — 72 源
+21. [Biita/LibreTV_SourceList](https://github.com/Biita/LibreTV_SourceList) 的 `libretv_top7_sources.json` — 7 源
 
 外加本地 17 源种子（ximishan 合集）优先保留，任何情况下不丢。
 
