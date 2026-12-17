@@ -60,37 +60,44 @@
     {
       "name": "搜av资源站",
       "url": "https://api.souavzyw.net/api.php/provide/vod",
-      "detail": "https://api.souavzyw.net"
+      "detail": "https://api.souavzyw.net",
+      "isAdult": true
     },
     {
       "name": "白嫖资源站",
       "url": "https://www.kxgav.com/api/json.php",
-      "detail": "https://www.kxgav.com"
+      "detail": "https://www.kxgav.com",
+      "isAdult": true
     },
     {
       "name": "美少女资源站",
       "url": "https://www.msnii.com/api/json.php",
-      "detail": "https://www.msnii.com"
+      "detail": "https://www.msnii.com",
+      "isAdult": true
     },
     {
       "name": "豆豆资源站",
       "url": "https://api.douapi.cc/api.php/provide/vod",
-      "detail": "https://api.douapi.cc"
+      "detail": "https://api.douapi.cc",
+      "isAdult": true
     },
     {
       "name": "黄av资源站",
       "url": "https://www.pgxdy.com/api/json.php",
-      "detail": "https://www.pgxdy.com"
+      "detail": "https://www.pgxdy.com",
+      "isAdult": true
     },
     {
       "name": "X水机资源站",
       "url": "https://www.xrbsp.com/api/json.php",
-      "detail": "https://www.xrbsp.com"
+      "detail": "https://www.xrbsp.com",
+      "isAdult": true
     },
     {
       "name": "香X儿资源站",
       "url": "https://www.gdlsp.com/api/json.php",
-      "detail": "https://www.gdlsp.com"
+      "detail": "https://www.gdlsp.com",
+      "isAdult": true
     },
     {
       "name": "🎬豆瓣资源",
@@ -234,7 +241,8 @@
     },
     {
       "name": "色猫资源站",
-      "url": "https://caiji.semaozy.net/inc/api.php"
+      "url": "https://caiji.semaozy.net/inc/api.php",
+      "isAdult": true
     },
     {
       "name": "步步高资源",

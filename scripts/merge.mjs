@@ -79,7 +79,8 @@ const addVod = (list) => {
     if (seenVod.has(k)) continue;
     seenVod.add(k);
     const nm = s.name || new URL(s.url).hostname;
-    sources.push({ name: nm, url: s.url, ...(s.detail ? { detail: s.detail } : {}) });
+    // 尊重上游自带的 isAdult 标记：上游标了就保留，上游没标不主动推断
+    sources.push({ name: nm, url: s.url, ...(s.detail ? { detail: s.detail } : {}), ...(s.isAdult === true ? { isAdult: true } : {}) });
   }
 };
 
