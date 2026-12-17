@@ -47,7 +47,7 @@ for (const c of CANDIDATES.sort((a, b) => a.rank - b.rank)) {
   console.log("[" + c.name + "] " + (p.ok ? "OK " : "FAIL ") + p.reason);
   if (!p.ok) continue;
   seen.add(base);
-  out.push({ name: c.name, api: base, isAdult: !!c.adult, sort: c.rank });
+  out.push({ name: c.name, url: base, isAdult: !!c.adult, sort: c.rank });
 }
 
 const doc = {
