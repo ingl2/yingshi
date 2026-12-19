@@ -3,6 +3,11 @@
   "version": 2,
   "sources": [
     {
+      "name": "麻豆资源站",
+      "url": "https://91md.me/api.php/provide/vod",
+      "detail": "https://91md.me"
+    },
+    {
       "name": "桃花资源站",
       "url": "https://thzy1.me/api.php/provide/vod",
       "detail": "https://thzy1.me"
@@ -449,10 +454,6 @@
     {
       "name": "91md",
       "url": "https://91md.me/api.php/provide/vod/from/mdm3u8/"
-    },
-    {
-      "name": "狼友",
-      "url": "https://www.langyouzy.com/api.php/provide/vod/"
     }
   ]
 }

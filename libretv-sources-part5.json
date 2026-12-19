@@ -3,6 +3,10 @@
   "version": 2,
   "sources": [
     {
+      "name": "八戒采集",
+      "url": "http://cj.bajiecaiji.com/inc/bjm3u8.php"
+    },
+    {
       "name": "光速资源",
       "url": "https://api.guangsuapi.com/api.php/provide/vod/at/xml"
     },
@@ -382,10 +386,6 @@
     {
       "name": "cms_diyi",
       "url": "https://caiji.diyizy.net/api.php/provide/vod"
-    },
-    {
-      "name": "itv_10",
-      "url": "https://hong.hgyx.vip/api.php/provide/vod"
     },
     {
       "name": "itv_11",

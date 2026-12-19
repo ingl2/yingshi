@@ -3,6 +3,10 @@
   "version": 2,
   "sources": [
     {
+      "name": "狼友",
+      "url": "https://www.langyouzy.com/api.php/provide/vod/"
+    },
+    {
       "name": "淫窝",
       "url": "https://api.yinwoapi.com/api.php/provide/vod/"
     },
@@ -397,10 +401,6 @@
     {
       "name": "创艺影视",
       "url": "https://www.30dian.cn/api.php/provide/vod/"
-    },
-    {
-      "name": "日诚影院",
-      "url": "http://tv.rcz168.com/api.php/provide/vod/"
     }
   ]
 }
