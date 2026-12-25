@@ -287,10 +287,6 @@
       "url": "https://dd.jzcbed.xyz/api.php/provide/vod"
     },
     {
-      "name": "itv_10",
-      "url": "https://hong.hgyx.vip/api.php/provide/vod"
-    },
-    {
       "name": "itv_07",
       "url": "https://api.changzhang.tv/api.php/provide/vod"
     },
@@ -414,6 +410,11 @@
       "name": "奥斯卡资源站",
       "url": "https://aosikazy.com/api.php/provide/vod",
       "detail": "https://aosikazy.com"
+    },
+    {
+      "name": "麻豆资源站",
+      "url": "https://91md.me/api.php/provide/vod",
+      "detail": "https://91md.me"
     }
   ],
   "liveSources": [
