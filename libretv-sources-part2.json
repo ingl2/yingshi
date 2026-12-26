@@ -13,11 +13,6 @@
       "detail": "https://api.vnzyz.com"
     },
     {
-      "name": "小鸡资源站",
-      "url": "https://api.xiaojizy.live/provide/vod",
-      "detail": "https://api.xiaojizy.live"
-    },
-    {
       "name": "番号资源站",
       "url": "http://fhapi9.com/api.php/provide/vod",
       "detail": "http://fhapi9.com"
@@ -41,6 +36,11 @@
       "name": "香蕉资源站",
       "url": "https://www.xiangjiaozyw.com/api.php/provide/vod",
       "detail": "https://www.xiangjiaozyw.com"
+    },
+    {
+      "name": "小鸡资源站",
+      "url": "https://api.xiaojizy.live/provide/vod",
+      "detail": "https://api.xiaojizy.live"
     },
     {
       "name": "湿乐园资源站",
