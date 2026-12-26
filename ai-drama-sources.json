@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-25T00:36:49.740Z",
+  "generatedAt": "2026-12-26T00:29:00.240Z",
   "note": "AI短剧 / AI漫剧 专用数据源，与主订阅分离；分类号：魔都42=AI漫剧 38=短剧，百度54=ai短剧",
   "sources": [
     {
@@ -46,11 +46,6 @@
     {
       "name": "U酷影视(短剧32)",
       "url": "https://api.ukuapi88.com/api.php/provide/vod",
-      "isAdult": false
-    },
-    {
-      "name": "OK资源网(擦边短剧73)",
-      "url": "https://api.okzyw.net/api.php/provide/vod",
       "isAdult": false
     }
   ],
