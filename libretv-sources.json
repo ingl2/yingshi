@@ -347,11 +347,6 @@
       "url": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json"
     },
     {
-      "name": "新极品资源站",
-      "url": "https://jipinvip1.com/api.php/provide/vod",
-      "detail": "https://jipinvip1.com"
-    },
-    {
       "name": "奶香香资源站",
       "url": "https://naixxzy.com/api.php/provide/vod",
       "detail": "https://naixxzy.com"
@@ -415,6 +410,11 @@
       "name": "麻豆资源站",
       "url": "https://91md.me/api.php/provide/vod",
       "detail": "https://91md.me"
+    },
+    {
+      "name": "桃花资源站",
+      "url": "https://thzy1.me/api.php/provide/vod",
+      "detail": "https://thzy1.me"
     }
   ],
   "liveSources": [
