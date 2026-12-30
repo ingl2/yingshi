@@ -3,6 +3,11 @@
   "version": 2,
   "sources": [
     {
+      "name": "桃花资源站",
+      "url": "https://thzy1.me/api.php/provide/vod",
+      "detail": "https://thzy1.me"
+    },
+    {
       "name": "越南资源站",
       "url": "https://api.vnzyz.com/api.php/provide/vod",
       "detail": "https://api.vnzyz.com"
@@ -21,12 +26,6 @@
       "name": "杏吧资源站",
       "url": "https://json.xingba222.com/api.php/provide/vod",
       "detail": "https://json.xingba222.com"
-    },
-    {
-      "name": "新极品资源站",
-      "url": "https://jipinvip1.com/api.php/provide/vod",
-      "detail": "https://jipinvip1.com",
-      "isAdult": true
     },
     {
       "name": "细胞网资源站",
