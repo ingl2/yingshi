@@ -3,10 +3,6 @@
   "version": 2,
   "sources": [
     {
-      "name": "csp_xml_fox",
-      "url": "https://api.foxzyapi.com/api.php/provide/vod/?ac=list"
-    },
-    {
       "name": "蓝光官采",
       "url": "http://zy.xiaomaomi.vip/api.php/provide/vod/?ac=list"
     },
@@ -25,6 +21,10 @@
     {
       "name": "3",
       "url": "https://ty.jsnzkpg.de5.net/t4.json"
+    },
+    {
+      "name": "itv_10",
+      "url": "https://hong.hgyx.vip/api.php/provide/vod"
     },
     {
       "name": "cms_okzyw",

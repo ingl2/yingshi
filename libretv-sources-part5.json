@@ -384,10 +384,6 @@
       "url": "https://caiji.diyizy.net/api.php/provide/vod"
     },
     {
-      "name": "itv_10",
-      "url": "https://hong.hgyx.vip/api.php/provide/vod"
-    },
-    {
       "name": "itv_11",
       "url": "http://www.zitv.cc/api.php/provide/vod"
     },
@@ -418,6 +414,10 @@
     {
       "name": "csp_xml_ckzy",
       "url": "https://ckzy.me/api.php/provide/vod/?ac=list"
+    },
+    {
+      "name": "csp_xml_fox",
+      "url": "https://api.foxzyapi.com/api.php/provide/vod/?ac=list"
     }
   ]
 }
